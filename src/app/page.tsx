@@ -26,13 +26,41 @@ export default function HomePage() {
     <div className="min-h-screen" style={{ background: "#0a0a0a", color: "#fff" }}>
 
       {/* ═══ HEADER ═══ */}
+      <style>{`
+        @keyframes slideInC1 {
+          0% { transform: translateX(-40px); opacity: 0; }
+          60% { transform: translateX(6px); opacity: 1; }
+          100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInC2 {
+          0% { transform: translateX(40px); opacity: 0; }
+          60% { transform: translateX(-6px); opacity: 1; }
+          100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeInText {
+          0% { opacity: 0; transform: translateY(6px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        .logo-c1 { animation: slideInC1 0.7s cubic-bezier(.4,0,.2,1) forwards; }
+        .logo-c2 { animation: slideInC2 0.7s cubic-bezier(.4,0,.2,1) forwards; }
+        .logo-text { animation: fadeInText 0.5s ease forwards; animation-delay: 0.6s; opacity: 0; }
+      `}</style>
       <header style={{ borderBottom: "1px solid #1a1a1a" }}>
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm tracking-tight" style={{ background: "#f59e0b", color: "#000", letterSpacing: "-0.05em" }}>
-              CC
+            {/* Animated CC Logo */}
+            <div style={{ width: 44, height: 44, position: "relative", overflow: "hidden" }}>
+              <svg viewBox="0 0 44 44" width="44" height="44">
+                <rect width="44" height="44" rx="10" fill="#f59e0b"/>
+                <g className="logo-c1" style={{ display: "inline" }}>
+                  <text x="8" y="32" fontFamily="Arial Black, sans-serif" fontSize="22" fontWeight="900" fill="#000">C</text>
+                </g>
+                <g className="logo-c2" style={{ display: "inline" }}>
+                  <text x="22" y="32" fontFamily="Arial Black, sans-serif" fontSize="22" fontWeight="900" fill="#1a1a1a">C</text>
+                </g>
+              </svg>
             </div>
-            <div>
+            <div className="logo-text">
               <div className="font-black text-lg leading-none">Cash Cow</div>
               <div className="text-xs leading-none" style={{ color: "#666" }}>لجملة الجملة</div>
             </div>
