@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { categories } from "@/lib/products";
 import { useProducts } from "@/lib/useProducts";
 import { Phone, MessageCircle, Search, Package, CheckCircle, XCircle } from "lucide-react";
+import RegisterModal from "@/components/RegisterModal";
 
 export default function HomePage() {
   const { products } = useProducts();
@@ -24,6 +25,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen" style={{ background: "#0a0a0a", color: "#fff" }}>
+      <RegisterModal />
 
       {/* ═══ HEADER ═══ */}
       <style>{`
