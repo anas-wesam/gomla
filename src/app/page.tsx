@@ -7,28 +7,31 @@ import RegisterModal from "@/components/RegisterModal";
 import Image from "next/image";
 import { MessageCircle, Phone, Search, Package, CheckCircle, XCircle, Star, Shield, Truck, ChevronDown } from "lucide-react";
 
-/* ─── CC Logo animated ─── */
+/* ─── CC Logo ─── */
 function CCLogo({ size = 48 }: { size?: number }) {
+  const fontSize = size * 0.52;
+  const radius = size * 0.2;
   return (
-    <div style={{ width: size, height: size, position: "relative" }}>
-      <svg viewBox="0 0 100 100" width={size} height={size}>
-        <defs>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f5c842" />
-            <stop offset="50%" stopColor="#fff8dc" />
-            <stop offset="100%" stopColor="#c8960c" />
-          </linearGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="2" result="coloredBlur" />
-            <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-        <rect width="100" height="100" rx="20" fill="#0a0a0a" stroke="url(#goldGrad)" strokeWidth="2" />
-        <text x="10" y="72" fontFamily="Arial Black, sans-serif" fontSize="58" fontWeight="900"
-          fill="url(#goldGrad)" filter="url(#glow)" style={{ userSelect: "none" }}>C</text>
-        <text x="46" y="72" fontFamily="Arial Black, sans-serif" fontSize="58" fontWeight="900"
-          fill="#fff" style={{ userSelect: "none" }}>C</text>
-      </svg>
+    <div style={{
+      width: size * 1.3, height: size,
+      background: "#0a0a0a",
+      border: "1px solid rgba(245,200,66,0.35)",
+      borderRadius: radius,
+      display: "flex", alignItems: "center", justifyContent: "center",
+      gap: 1, flexShrink: 0,
+    }}>
+      <span style={{
+        fontFamily: "Arial Black, sans-serif",
+        fontSize, fontWeight: 900, lineHeight: 1,
+        background: "linear-gradient(135deg, #f5c842, #c8960c)",
+        WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+        display: "block",
+      }}>C</span>
+      <span style={{
+        fontFamily: "Arial Black, sans-serif",
+        fontSize, fontWeight: 900, lineHeight: 1,
+        color: "#fff", display: "block",
+      }}>C</span>
     </div>
   );
 }
