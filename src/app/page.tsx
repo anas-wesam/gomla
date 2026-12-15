@@ -377,10 +377,10 @@ export default function HomePage() {
                   display: "flex", alignItems: "center", justifyContent: "center",
                   position: "relative", overflow: "hidden",
                 }}>
-                  {p.image?.startsWith("http") ? (
+                  {p.image ? (
                     <img src={p.image} alt={p.name} style={{ width: "100%", maxHeight: 220, objectFit: "contain" }} />
                   ) : (
-                    <span style={{ fontSize: 60, padding: 32 }}>{p.image}</span>
+                    <span style={{ fontSize: 60, padding: 32 }}>📦</span>
                   )}
                   {p.discount && (
                     <span style={{
@@ -487,9 +487,9 @@ export default function HomePage() {
             onClick={e => e.stopPropagation()}
           >
             <div style={{ background: "#111", minHeight: 220, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
-              {product.image?.startsWith("http")
+              {product.image
                 ? <img src={product.image} alt={product.name} style={{ width: "100%", maxHeight: 260, objectFit: "contain" }} />
-                : <span style={{ fontSize: 80 }}>{product.image}</span>}
+                : <span style={{ fontSize: 80 }}>📦</span>}
               {product.discount && (
                 <span style={{
                   position: "absolute", top: 16, right: 16,
