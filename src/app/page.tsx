@@ -207,12 +207,12 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex gap-2">
-            <a href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/201008058147" target="_blank" rel="noopener noreferrer"
               className="btn-primary flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold">
               <MessageCircle size={15} />
               <span className="hidden sm:inline">واتساب</span>
             </a>
-            <a href="tel:+201000000000"
+            <a href="tel:+201008058147"
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium"
               style={{ border: "1px solid #222", color: "#888" }}>
               <Phone size={15} />
