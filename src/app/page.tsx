@@ -5,6 +5,7 @@ import { categories } from "@/lib/products";
 import { useProducts } from "@/lib/useProducts";
 import { Phone, MessageCircle, Search, Package, CheckCircle, XCircle } from "lucide-react";
 import RegisterModal from "@/components/RegisterModal";
+import IntroAnimation from "@/components/IntroAnimation";
 
 export default function HomePage() {
   const { products } = useProducts();
@@ -25,6 +26,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen" style={{ background: "#0a0a0a", color: "#fff" }}>
+      <IntroAnimation />
       <RegisterModal />
 
       {/* ═══ HEADER ═══ */}
@@ -53,7 +55,7 @@ export default function HomePage() {
             {/* Animated CC Logo */}
             <div style={{ width: 44, height: 44, position: "relative", overflow: "hidden" }}>
               <svg viewBox="0 0 44 44" width="44" height="44">
-                <rect width="44" height="44" rx="10" fill="#f59e0b"/>
+                <rect width="44" height="44" rx="10" fill="#fff"/>
                 <g className="logo-c1" style={{ display: "inline" }}>
                   <text x="8" y="32" fontFamily="Arial Black, sans-serif" fontSize="22" fontWeight="900" fill="#000">C</text>
                 </g>
@@ -72,7 +74,7 @@ export default function HomePage() {
               href="https://wa.me/201000000000"
               target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold text-black transition-opacity hover:opacity-80"
-              style={{ background: "#f59e0b" }}
+              style={{ background: "#fff", color: "#000" }}
             >
               <MessageCircle size={15} />
               <span className="hidden sm:inline">واتساب</span>
@@ -92,7 +94,7 @@ export default function HomePage() {
       {/* ═══ SLOGAN STRIP ═══ */}
       <div className="max-w-6xl mx-auto px-4 py-5">
         <p className="text-sm font-medium" style={{ color: "#555" }}>
-          <span className="font-black" style={{ color: "#f59e0b" }}>Cash Cow</span> — لجملة الجملة
+          <span className="font-black" style={{ color: "#fff" }}>Cash Cow</span> — لجملة الجملة
         </p>
       </div>
 
@@ -121,7 +123,7 @@ export default function HomePage() {
               className="whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all"
               style={
                 selectedCategory === cat
-                  ? { background: "#f59e0b", color: "#000" }
+                  ? { background: "#fff", color: "#000" }
                   : { background: "#111", color: "#888", border: "1px solid #222" }
               }
             >
@@ -151,7 +153,7 @@ export default function HomePage() {
                     ? <img src={p.image} alt={p.name} className="w-full object-contain" style={{ maxHeight: "220px" }} />
                     : <span className="py-8 block">{p.image}</span>}
                   {p.discount && (
-                    <span className="absolute top-3 right-3 text-black text-xs font-black px-2 py-1 rounded-full" style={{ background: "#f59e0b" }}>
+                    <span className="absolute top-3 right-3 text-black text-xs font-black px-2 py-1 rounded-full" style={{ background: "#fff" }}>
                       -{p.discount}%
                     </span>
                   )}
@@ -163,7 +165,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="p-4">
-                  <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: "#1a1200", color: "#f59e0b" }}>
+                  <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: "#1a1a1a", color: "#aaa" }}>
                     {p.category}
                   </span>
                   <h3 className="font-bold mt-2 mb-1 text-sm leading-snug text-white">{p.name}</h3>
@@ -173,7 +175,7 @@ export default function HomePage() {
                     <div>
                       {p.discount ? (
                         <>
-                          <div className="text-lg font-black" style={{ color: "#f59e0b" }}>
+                          <div className="text-lg font-black" style={{ color: "#fff" }}>
                             {Math.round(p.price * (1 - p.discount / 100))} جم
                           </div>
                           <div className="text-xs line-through" style={{ color: "#444" }}>{p.price} جم</div>
@@ -215,14 +217,14 @@ export default function HomePage() {
                 ? <img src={product.image} alt={product.name} className="w-full object-contain" style={{ maxHeight: "260px" }} />
                 : <span className="py-8 block">{product.image}</span>}
               {product.discount && (
-                <span className="absolute top-4 right-4 text-black text-sm font-black px-3 py-1 rounded-full" style={{ background: "#f59e0b" }}>
+                <span className="absolute top-4 right-4 text-black text-sm font-black px-3 py-1 rounded-full" style={{ background: "#fff" }}>
                   -{product.discount}%
                 </span>
               )}
             </div>
 
             <div className="p-6">
-              <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: "#1a1200", color: "#f59e0b" }}>
+              <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: "#1a1a1a", color: "#aaa" }}>
                 {product.category}
               </span>
               <h2 className="text-xl font-black text-white mt-2 mb-1">{product.name}</h2>
@@ -230,7 +232,7 @@ export default function HomePage() {
 
               <div className={`grid gap-3 rounded-xl p-4 mb-4 ${product.piecesPerCarton ? "grid-cols-3" : "grid-cols-2"}`} style={{ background: "#161616" }}>
                 <div className="text-center">
-                  <div className="text-xl font-black" style={{ color: product.discount ? "#f59e0b" : "#fff" }}>
+                  <div className="text-xl font-black text-white">
                     {product.discount ? Math.round(product.price * (1 - product.discount / 100)) : product.price} جم
                   </div>
                   {product.discount && (
@@ -262,7 +264,7 @@ export default function HomePage() {
                   href={`https://wa.me/201000000000?text=مرحبا، أريد الاستفسار عن: ${product.name}`}
                   target="_blank" rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-black transition-opacity hover:opacity-90"
-                  style={{ background: "#f59e0b" }}
+                  style={{ background: "#fff", color: "#000" }}
                 >
                   <MessageCircle size={18} />
                   اطلب الآن
@@ -284,7 +286,7 @@ export default function HomePage() {
       <footer style={{ borderTop: "1px solid #1a1a1a" }}>
         <div className="max-w-6xl mx-auto px-4 py-10 text-center">
           <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs" style={{ background: "#f59e0b", color: "#000" }}>CC</div>
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs" style={{ background: "#fff", color: "#000" }}>CC</div>
             <span className="font-black text-lg">Cash Cow</span>
           </div>
           <p className="text-sm mb-4" style={{ color: "#555" }}>تجارة جملة أدوات منزلية بأفضل الأسعار</p>
