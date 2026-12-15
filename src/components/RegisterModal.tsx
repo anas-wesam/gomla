@@ -51,8 +51,8 @@ export default function RegisterModal() {
     <>
       <style>{`
         @keyframes modalIn {
-          from { opacity: 0; transform: scale(0.95) translateY(16px); }
-          to   { opacity: 1; transform: scale(1) translateY(0); }
+          from { opacity: 0; transform: translateY(60px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes checkIn {
           0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
@@ -82,16 +82,16 @@ export default function RegisterModal() {
       {/* Backdrop */}
       <div style={{
         position: "fixed", inset: 0, zIndex: 99998,
-        background: "rgba(0,0,0,0.85)",
+        background: "rgba(0,0,0,0.9)",
         backdropFilter: "blur(12px)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        padding: 16,
+        display: "flex", alignItems: "flex-end",
+        justifyContent: "center",
       }}>
         <div className="modal-box" style={{
-          width: "100%", maxWidth: 400,
+          width: "100%", maxWidth: 480,
           background: "#0d0d0d",
           border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: 24,
+          borderRadius: "24px 24px 0 0",
           overflow: "hidden",
           direction: "rtl",
         }}>
@@ -119,27 +119,29 @@ export default function RegisterModal() {
                 background: "linear-gradient(90deg, #f5c842, #fff, #f5c842)",
               }} />
 
-              <div style={{ padding: "32px 28px" }}>
+              <div style={{ padding: "24px 20px 32px" }}>
                 {/* Logo & title */}
                 <div style={{ textAlign: "center", marginBottom: 28 }}>
                   <div style={{
-                    width: 72, height: 52,
                     background: "#0a0a0a",
                     border: "1px solid rgba(245,200,66,0.4)",
                     borderRadius: 14,
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
+                    padding: "8px 16px",
                     marginBottom: 14,
+                    gap: 0,
                   }}>
-                    <svg viewBox="0 0 64 52" width="64" height="52">
-                      <defs>
-                        <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#f5c842" />
-                          <stop offset="100%" stopColor="#c8960c" />
-                        </linearGradient>
-                      </defs>
-                      <text x="2" y="38" fontFamily="Arial Black" fontSize="30" fontWeight="900" fill="url(#g1)">C</text>
-                      <text x="30" y="38" fontFamily="Arial Black" fontSize="30" fontWeight="900" fill="#fff">C</text>
-                    </svg>
+                    <span style={{
+                      fontFamily: "Arial Black, sans-serif",
+                      fontSize: 28, fontWeight: 900, lineHeight: 1,
+                      background: "linear-gradient(135deg, #f5c842, #c8960c)",
+                      WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+                    }}>C</span>
+                    <span style={{
+                      fontFamily: "Arial Black, sans-serif",
+                      fontSize: 28, fontWeight: 900, lineHeight: 1,
+                      color: "#fff",
+                    }}>C</span>
                   </div>
                   <div style={{ fontWeight: 900, fontSize: 20, color: "#fff", marginBottom: 4 }}>
                     Cash Cow Wholesale
