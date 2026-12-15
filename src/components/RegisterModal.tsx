@@ -123,22 +123,22 @@ export default function RegisterModal() {
                 {/* Logo & title */}
                 <div style={{ textAlign: "center", marginBottom: 28 }}>
                   <div style={{
-                    width: 52, height: 52,
+                    width: 72, height: 52,
                     background: "#0a0a0a",
                     border: "1px solid rgba(245,200,66,0.4)",
                     borderRadius: 14,
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
                     marginBottom: 14,
                   }}>
-                    <svg viewBox="0 0 52 52" width="52" height="52">
+                    <svg viewBox="0 0 64 52" width="64" height="52">
                       <defs>
                         <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
                           <stop offset="0%" stopColor="#f5c842" />
                           <stop offset="100%" stopColor="#c8960c" />
                         </linearGradient>
                       </defs>
-                      <text x="4" y="38" fontFamily="Arial Black" fontSize="30" fontWeight="900" fill="url(#g1)">C</text>
-                      <text x="25" y="38" fontFamily="Arial Black" fontSize="30" fontWeight="900" fill="#fff">C</text>
+                      <text x="2" y="38" fontFamily="Arial Black" fontSize="30" fontWeight="900" fill="url(#g1)">C</text>
+                      <text x="30" y="38" fontFamily="Arial Black" fontSize="30" fontWeight="900" fill="#fff">C</text>
                     </svg>
                   </div>
                   <div style={{ fontWeight: 900, fontSize: 20, color: "#fff", marginBottom: 4 }}>
